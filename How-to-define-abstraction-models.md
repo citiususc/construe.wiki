@@ -2,7 +2,7 @@ This tutorial describes how new abstraction models can be defined so that the *C
 
 #Prerequisites
 
-You know the terminology and formalism supporting the framework. It might be painful, but you really should read the main paper [1] to understand the intuition and ideas behind each concept.
+You should understand the terminology and formalism supporting the framework. It might be painful, but you really should read the main paper [1] to understand the intuition and ideas behind each concept.
 
 Besides, currently the framework only supports abstraction models implemented in Python, so a proper knowledge of the language is required.
 
