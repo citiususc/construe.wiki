@@ -5,7 +5,7 @@
 
 # Tutorials
 
-[[How to define abstraction models|model-definition]]
+[[How to define abstraction models|How to define abstraction models]]
 
 
 # References
