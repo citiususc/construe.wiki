@@ -4,6 +4,8 @@ This tutorial describes how new abstraction models can be defined so that the *C
 
 You know the terminology and formalism supporting the framework. It might be painful, but you really should read the main paper [1] to understand the intuition and ideas behind each concept.
 
+Besides, currently the framework only supports abstraction models implemented in Python, so a proper knowledge of the language is required.
+
 #Describing representation entities: Observables
 
 According to the definition [1], an abstraction model of a domain consists of a set of *Abstraction Grammars* defining an abstraction relation between a set of *Observables*. The first step is then to define a set of *Observables* for our domain.
