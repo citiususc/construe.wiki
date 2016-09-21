@@ -2,7 +2,7 @@ This tutorial describes how new abstraction models can be defined so that the *C
 
 #Prerequisites
 
-You know the terminology and formalism supporting the framework. It might be painful, but you really should read the main paper [1].
+You know the terminology and formalism supporting the framework. It might be painful, but you really should read the main paper [1] to understand the intuition and ideas behind each concept.
 
 #Describing representation entities: Observables
 
@@ -18,6 +18,8 @@ For `EventObservable` instances, all three attributes take always the same value
 The first step is then to define the set of observables for our problem, by subclassing the appropriate *Observable* base class. For example, to conjecture a *T wave* we require the observation of a leading environment *QRS complex* and a signal *Deflection* that is abstracted in the *T wave* hypothesis. These entities are defined as follows:
 
 ```python
+from construe.model import Observable
+
 class TWave(Observable):
     """
     Observable that represents a T Wave
@@ -65,7 +67,19 @@ class Deflection(Observable):
         self.level = {}
 ```
 
+As you can see, an *Observable* may define new attributes to represent specific information. 
 
+# Describing knowledge: Abstraction Patterns
+
+The most important element in an abstraction model is the set of abstraction grammars generating the abstraction patterns that will support the hypothesize-and-test cycle implemented by the *Construe* algorithm. As defined in [1], an abstraction grammar is a [right-linear formal attributed grammar](https://en.wikipedia.org/wiki/Regular_grammar), describing a sort of regular expression in the observables alphabet and allowing the description of temporal and value constraints between them.
+
+To make it simpler the definition of grammars, they are described as the equivalent [finite automaton](https://en.wikipedia.org/wiki/Nondeterministic_finite_automaton), where non-terminals are replaced by states, and rules are described as transitions between states. For example, the grammar to describe the *T wave* abstraction pattern has the following form:
+
+
+>  H = q<sub>Tw</sub> → q<sub>QRS</sub> [c<sub>1</sub>] D <br/>
+>  D → q<sub>Deflection</sub> [c<sub>2</sub>]
+
+where `c<sub>1</sub>` describes the constraints involving the *QRS* observation, and `c<sub>2</sub>` describes the constraints involving the *Deflection* observation.
 
 #References
 
