@@ -83,7 +83,7 @@ To make it simpler the definition of grammars, they are described as the equival
 
 where *c<sub>1</sub>* describes the constraints involving the *QRS* observation, and *c<sub>2</sub>* describes the constraints involving the *Deflection* observation. The equivalent automaton has the following form:
 
-![T wave pattern automata](https://github.com/citiususc/construe/blob/public/img/t_wave_automata.png)
+![T wave pattern automata](https://cloud.githubusercontent.com/assets/4498106/20661552/a182ce98-b54f-11e6-8b44-c4bc98e61f4e.png)
 
 where **#** means the observable is in the environment evidence E<sub>P</sub> and **@** means the observable is in the abstracted evidence A<sub>P</sub>.
 
