@@ -1,12 +1,12 @@
 This tutorial describes how new abstraction models can be defined so that the *Construe* algorithm can be used for the interpretation of different time series, beyond the electrocardiogram (ECG). As an example, the [T wave abstraction pattern](https://github.com/citiususc/construe/blob/public/construe/knowledge/abstraction_patterns/segmentation/twave.py) is used.
 
-#Prerequisites
+# Prerequisites
 
 You should understand the terminology and formalism supporting the framework. It might be painful, but you really should read the main paper [1] to understand the intuition and ideas behind each concept.
 
 Besides, currently the framework only supports abstraction models implemented in Python, so a proper knowledge of the language is required.
 
-#Describing representation entities: Observables
+# Describing representation entities: Observables
 
 According to the definition [1], an abstraction model of a domain consists of a set of *Abstraction Grammars* defining an abstraction relation between a set of *Observables*. The first step is then to define a set of *Observables* for our domain.
 
@@ -233,8 +233,8 @@ After the *T wave* delineation ends, some additional constraints are checked, fo
 
 As can be seen, the definition of abstraction grammars offers great flexibility to include external methods for constraint enforcement or observation procedures.
 
-#References
+# References
 
-[1]: T. Teijeiro and P. Félix: *On the adoption of abductive reasoning for time series interpretation*, 2016,  [arXiv:1609.05632](http://arxiv.org/abs/1609.05632).
+[1]: T. Teijeiro and P. Félix (2018). *On the adoption of abductive reasoning for time series interpretation*. Artificial Intelligence, 262, 163–188. https://doi.org/10.1016/j.artint.2018.06.005
 
 [2]: M. Dechter, J. Meiri, and J. Pearl, “Temporal constraint networks,” Artificial Intelligence, vol. 49, pp. 61–95, 1991.
