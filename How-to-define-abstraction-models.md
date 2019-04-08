@@ -161,14 +161,14 @@ def _t_qrs_tconst(pattern, qrs):
     """
     BASIC_TCONST(pattern, qrs)
     twave = pattern.hypothesis
-    tc = pattern.last_tnet
+    tc = pattern.tnet
     tc.add_constraint(qrs.end, twave.start, ST_INTERVAL)
     tc.add_constraint(qrs.start, twave.end, QT_INTERVAL)
     tc.add_constraint(qrs.end, twave.end, SQT_INTERVAL)
     tc.add_constraint(twave.start, twave.end, TW_DURATION)
 ```
 
-As we can see, the framework provides some utility functions to define temporal constraints following the Simple Temporal Problem (STP) formalism [2]. It is possible to define an interval constraining the minimum and maximum temporal distance between two temporal variables, and these constraints are automatically enforced during the interpretation. The `pattern` parameter corresponds to an `AbstractionPattern` instance, and `qrs` is an instance of the `o.QRS` observable for which the matching relation is set. The `BASIC_TCONST` function simply sets the constraint that the beginning of the `qrs` instance must be before its end, and it should be added to any temporal constraints description function. Then, specific constraints are added to the pattern temporal network, aka `pattern.last_tnet`. For example, the first constraint requires the distance between the end of the QRS complex and the beginning of the T wave to be between 0 and 250 milliseconds.
+As we can see, the framework provides some utility functions to define temporal constraints following the Simple Temporal Problem (STP) formalism [2]. It is possible to define an interval constraining the minimum and maximum temporal distance between two temporal variables, and these constraints are automatically enforced during the interpretation. The `pattern` parameter corresponds to an `AbstractionPattern` instance, and `qrs` is an instance of the `o.QRS` observable for which the matching relation is set. The `BASIC_TCONST` function simply sets the constraint that the beginning of the `qrs` instance must be before its end, and it should be added to any temporal constraints description function. Then, specific constraints are added to the pattern temporal network, aka `pattern.tnet`. For example, the first constraint requires the distance between the end of the QRS complex and the beginning of the T wave to be between 0 and 250 milliseconds.
 
 Now, let's take a look to a more complex procedure, corresponding to the value constraints of the *T wave* pattern, also involving the interpretation procedure:
 
